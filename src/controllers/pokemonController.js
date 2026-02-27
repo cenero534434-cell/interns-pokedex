@@ -128,3 +128,45 @@ export const apiGetPokemonDetails = async (req, res) => {
         res.status(500).json({ success: false, error: error.message });
     }
 };
+
+export const apiSearchPokemon = async (req, res) => {
+    try {
+        const { q } = req.query;
+
+        const data = await pokemonService.searchPokemon(q);
+
+        res.json({ success: true, data });
+    } catch (error) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+};
+
+export const apiGetTypes = async (req, res) => {
+    try {
+        const types = await pokemonService.getPokemonTypes();
+
+        res.json({ success: true, data: types });
+    } catch (error) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+};
+
+export const apiGetPokemonByType = async (req, res) => {
+    try {
+        const { type } = req.params;
+        const page = parseInt(req.query.page) || 1;
+
+        const data = await pokemonService.getPokemonByType(type, page);
+
+        if (!data) {
+            return res.status(404).json({
+                success: false,
+                error: `Type not found: ${type}`
+            });
+        }
+
+        res.json({ success: true, data });
+    } catch (error) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+};
