@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node src/app.js",
     "start:ci": "timeout 5 node src/app.js || exit 0",
-    "dev": "nodemon src/app.js",
+    "dev": "nodemon server.js",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage --detectOpenHandles",
     "test:ci": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage --ci --reporters=default",
     "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\"",

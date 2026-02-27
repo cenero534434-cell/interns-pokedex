@@ -1,13 +1,23 @@
 import * as pokemonService from '../services/pokemonService.js';
 
+// ============================================
+// VIEW CONTROLLERS (Return HTML via EJS)
+// ============================================
+
+/**
+ * Home page - List all Pokemon with pagination
+ */
 export const getHomePage = async (req, res) => {
     try {
+        // Get pagination parameters from query string
         const page = parseInt(req.query.page) || 1;
         const limit = parseInt(req.query.limit) || 20;
 
+        // Fetch data from services
         const data = await pokemonService.getAllPokemon(page, limit);
         const types = await pokemonService.getPokemonTypes();
 
+        // Render the index template
         res.render('index', {
             ...data,
             types,
@@ -22,6 +32,9 @@ export const getHomePage = async (req, res) => {
     }
 };
 
+/**
+ * Pokemon detail page
+ */
 export const getPokemonDetails = async (req, res) => {
     try {
         const { nameOrId } = req.params;
@@ -43,10 +56,12 @@ export const getPokemonDetails = async (req, res) => {
     }
 };
 
+/**
+ * Search results page
+ */
 export const searchPokemon = async (req, res) => {
     try {
         const { q } = req.query;
-
         const types = await pokemonService.getPokemonTypes();
         const data = await pokemonService.searchPokemon(q);
 
@@ -68,11 +83,13 @@ export const searchPokemon = async (req, res) => {
     }
 };
 
+/**
+ * Filter by type page
+ */
 export const getPokemonByType = async (req, res) => {
     try {
         const { type } = req.params;
         const page = parseInt(req.query.page) || 1;
-
         const types = await pokemonService.getPokemonTypes();
         const data = await pokemonService.getPokemonByType(type, page);
 
@@ -97,23 +114,30 @@ export const getPokemonByType = async (req, res) => {
     }
 };
 
+// ============================================
+// API CONTROLLERS (Return JSON)
+// ============================================
+
+/**
+ * API: Get all Pokemon
+ */
 export const apiGetAllPokemon = async (req, res) => {
     try {
         const page = parseInt(req.query.page) || 1;
         const limit = parseInt(req.query.limit) || 20;
-
         const data = await pokemonService.getAllPokemon(page, limit);
-
         res.json({ success: true, data });
     } catch (error) {
         res.status(500).json({ success: false, error: error.message });
     }
 };
 
+/**
+ * API: Get Pokemon by name or ID
+ */
 export const apiGetPokemonDetails = async (req, res) => {
     try {
         const { nameOrId } = req.params;
-
         const pokemon = await pokemonService.getPokemonDetails(nameOrId);
 
         if (!pokemon) {
@@ -129,33 +153,38 @@ export const apiGetPokemonDetails = async (req, res) => {
     }
 };
 
+/**
+ * API: Search Pokemon
+ */
 export const apiSearchPokemon = async (req, res) => {
     try {
         const { q } = req.query;
-
         const data = await pokemonService.searchPokemon(q);
-
         res.json({ success: true, data });
     } catch (error) {
         res.status(500).json({ success: false, error: error.message });
     }
 };
 
+/**
+ * API: Get all types
+ */
 export const apiGetTypes = async (req, res) => {
     try {
         const types = await pokemonService.getPokemonTypes();
-
         res.json({ success: true, data: types });
     } catch (error) {
         res.status(500).json({ success: false, error: error.message });
     }
 };
 
+/**
+ * API: Get Pokemon by type
+ */
 export const apiGetPokemonByType = async (req, res) => {
     try {
         const { type } = req.params;
         const page = parseInt(req.query.page) || 1;
-
         const data = await pokemonService.getPokemonByType(type, page);
 
         if (!data) {
